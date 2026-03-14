@@ -1,0 +1,66 @@
+<h1>
+  Log #<%= @the_log.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/logs">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_log/<%= @the_log.id %>">
+      Delete log
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Name
+    </dt>
+    <dd>
+      <%= @the_log.name %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_log.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_log.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit log
+    </h2>
+  </header>
+
+  <form action="/modify_log/<%= @the_log.id %>"  method="post" >
+    <div>
+      <label for="name_box">
+        Name
+      </label>
+
+      <input type="text" id="name_box" name="query_name" value="<%= @the_log.name %>">
+    </div>
+
+    <button type="submit">
+      Update log
+    </button>
+  </form>
+</article>
+
+<hr>

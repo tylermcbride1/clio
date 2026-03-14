@@ -18,6 +18,30 @@ require "action_cable/engine"
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
 
+# Ensure Devise extends ActiveRecord before any model (e.g. User) is loaded.
+# User can be loaded during route drawing (devise_for :users) before the
+# :active_record load hook runs; extending here avoids "undefined method 'devise'".
+if Gem.loaded_specs.key?("devise")
+  require "devise/orm/active_record"
+  if defined?(ActiveRecord::Base) && Object.const_defined?("Devise") && Object.const_defined?("Devise::Models")
+    ActiveRecord::Base.extend(Devise::Models) unless ActiveRecord::Base.respond_to?(:devise)
+  end
+end
+
+# #region agent log
+begin
+  require "fileutils"
+  log_path = File.expand_path("../../.cursor/debug-3f0f11.log", __dir__)
+  FileUtils.mkdir_p(File.dirname(log_path))
+  spec = Gem.loaded_specs["devise"]
+  dev_defined = Object.const_defined?("Devise")
+  ar_has_devise = defined?(ActiveRecord::Base) && ActiveRecord::Base.respond_to?(:devise)
+  File.open(log_path, "a") { |f| f.puts({ sessionId: "3f0f11", hypothesisId: "H1", location: "config/application.rb:after Bundler.require", message: "Boot: Devise loaded and AR has devise?", data: { devise_spec: spec&.version&.to_s, Devise_defined: dev_defined, ActiveRecord_Base_respond_to_devise: ar_has_devise }, timestamp: (Time.now.to_f * 1000).to_i }.to_json) }
+rescue => e
+  # do not crash if log path missing or unwritable
+end
+# #endregion
+
 module Rails8Template
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.

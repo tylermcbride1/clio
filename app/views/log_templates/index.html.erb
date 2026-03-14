@@ -1,0 +1,38 @@
+<% content_for :body_class, "clio-logs" %>
+<div class="clio-logs-page">
+  <header class="clio-logs-header">
+    <h1>Logs</h1>
+    <%= link_to "New log +", "/logs/new", class: "clio-btn-new-log" %>
+  </header>
+
+  <div class="clio-logs-list">
+    <% @list_of_logs.each do |a_log| %>
+      <article class="clio-log-box">
+        <div class="clio-log-box-heading">
+          <h2 class="clio-log-box-title"><%= link_to a_log.name.presence || "Log ##{a_log.id}", "/logs/#{a_log.id}" %></h2>
+          <%= link_to "Manage", "/logs/#{a_log.id}/edit", class: "clio-log-box-edit" %>
+        </div>
+        <% if a_log.monuments.any? %>
+          <ul class="clio-log-monuments">
+            <% a_log.monuments.each_with_index do |monument, idx| %>
+              <li class="clio-log-monument <%= 'clio-log-monument-divider' if idx > 0 %>">
+                <div class="clio-log-monument-header">
+                  <h3 class="clio-log-monument-name"><%= monument.name.presence || "Monument ##{monument.id}" %></h3>
+                  <span class="clio-log-monument-rating">
+                    <%= @monument_ratings&.dig(monument.id).present? ? "#{@monument_ratings[monument.id]} ★" : "No reviews" %>
+                  </span>
+                </div>
+                <% dist = @monument_distances&.dig(monument.id) %>
+                <% if dist.present? %>
+                  <p class="clio-log-monument-distance">Distance from city center: <%= dist %> mi</p>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="clio-log-empty">No monuments in this log.</p>
+        <% end %>
+      </article>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+<% content_for :body_class, "clio-logs" %>
+<div class="clio-logs-page">
+  <article class="clio-log-box clio-log-edit-box">
+    <div class="clio-log-box-heading">
+      <h2 class="clio-log-box-title"><%= @the_log.name.presence || "Log ##{@the_log.id}" %></h2>
+      <%= link_to "🗑", "/delete_log/#{@the_log.id}", class: "clio-log-box-trash", data: { turbo_confirm: "Are you sure you want to delete this log entirely?" } %>
+    </div>
+    <% if @the_log.monuments_to_logs.any? %>
+      <ul class="clio-log-monuments clio-log-edit-monuments">
+        <% @the_log.monuments_to_logs.each_with_index do |ml, idx| %>
+          <li class="clio-log-monument <%= 'clio-log-monument-divider' if idx > 0 %>">
+            <div class="clio-log-monument-row">
+              <span class="clio-log-monument-name"><%= ml.monument.name.presence || "Monument ##{ml.monument.id}" %></span>
+              <%= link_to "−", "/delete_monuments_log/#{ml.id}?redirect_to=#{ERB::Util.url_encode("/logs/#{@the_log.id}/edit")}", class: "clio-log-monument-remove" %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="clio-log-empty">No monuments in this log.</p>
+    <% end %>
+  </article>
+</div>

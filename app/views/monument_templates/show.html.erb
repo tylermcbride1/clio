@@ -1,0 +1,86 @@
+<div class="clio-monument-show">
+  <header class="clio-title-wrap">
+    <h1>
+      <% name = @the_monument.name.presence || "Monument ##{@the_monument.id}" %>
+      <% rating_in_title = @average_rating.present? ? "#{@average_rating} ★" : "No reviews" %>
+      <% if @the_monument.wikipedia_link.present? %>
+        <%= link_to name, @the_monument.wikipedia_link, target: "_blank", rel: "noopener" %>
+      <% else %>
+        <%= name %>
+      <% end %>
+      (<%= rating_in_title %>)
+    </h1>
+  </header>
+
+  <div
+    class="clio-media-box"
+    style="<%= @the_monument.image.present? ? "background-image: url(#{@the_monument.image.to_json});" : "" %>"
+    role="img"
+    aria-label="<%= @the_monument.name %>"
+  ></div>
+
+  <% if @the_monument.description.present? %>
+    <section class="clio-description">
+      <%= simple_format(@the_monument.description) %>
+    </section>
+  <% end %>
+
+  <div
+    data-controller="monument-map"
+    data-monument-map-api-key-value="<%= @google_maps_api_key %>"
+    data-monument-map-lat-value="<%= @the_monument.latitude %>"
+    data-monument-map-lng-value="<%= @the_monument.longitude %>"
+    data-monument-map-name-value="<%= @the_monument.name.to_json %>"
+    data-monument-map-center-lat-value="<%= city_center_for(@the_monument.city)&.dig(:lat) %>"
+    data-monument-map-center-lng-value="<%= city_center_for(@the_monument.city)&.dig(:lng) %>"
+  >
+    <section class="clio-map-section" aria-label="Map">
+      <div
+        data-monument-map-target="mapContainer"
+        class="clio-media-box clio-map-box"
+        role="img"
+        aria-label="Map showing <%= @the_monument.name %>"
+      >
+        <% if @google_maps_api_key.blank? %>
+          <span class="clio-map-fallback">Set GOOGLE_MAPS_API_KEY to show the map.</span>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="clio-distance-time" aria-label="Distance and travel time">
+      <h2>Distance &amp; travel time</h2>
+      <p class="clio-distance-time-text">
+        Distance from city center: <span data-monument-map-target="distanceMiles">—</span> mi.
+        Estimated travel time: <span data-monument-map-target="travelTime">—</span>.
+      </p>
+    </section>
+  </div>
+
+  <section class="clio-ratings-section">
+    <h2>Ratings</h2>
+    <div class="clio-rating-display"><%= star_rating_display(@average_rating) %></div>
+  </section>
+
+  <section class="clio-featured-reviews">
+    <h3>Featured reviews</h3>
+    <% if @featured_reviews.any? %>
+      <% @featured_reviews.each do |review| %>
+        <div class="clio-review-card">
+          <div class="clio-review-title"><%= review.title.presence || "Review" %></div>
+          <div class="clio-review-meta">
+            <%= review.rating %> ★ · <%= time_ago_in_words(review.created_at) %> ago
+          </div>
+          <%= simple_format(review.description) if review.description.present? %>
+        </div>
+      <% end %>
+    <% else %>
+      <p>No reviews yet.</p>
+    <% end %>
+
+    <% if @all_reviews_count > 5 %>
+      <%= link_to "View all #{@all_reviews_count} reviews", "/reviews?monument_id=#{@the_monument.id}", class: "clio-all-reviews-link" %>
+    <% elsif @all_reviews_count > 0 && @all_reviews_count <= 5 %>
+      <%= link_to "View all reviews", "/reviews?monument_id=#{@the_monument.id}", class: "clio-all-reviews-link" %>
+    <% end %>
+  </section>
+</div>

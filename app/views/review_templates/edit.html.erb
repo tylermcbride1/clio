@@ -1,0 +1,25 @@
+<% content_for :body_class, "clio-reviews" %>
+<div class="clio-reviews-page">
+  <header class="clio-reviews-header">
+    <h1>Edit review</h1>
+    <%= link_to "← Back to User Reviews", "/reviews", class: "clio-reviews-back-link" %>
+  </header>
+
+  <p class="clio-review-edit-monument">Monument: <%= @the_review.monument.name.presence || "Monument ##{@the_review.monument_id}" %></p>
+
+  <%= form_with url: "/modify_review/#{@the_review.id}", method: :post, local: true, class: "clio-review-edit-form" do |f| %>
+    <div class="clio-review-edit-field">
+      <%= f.label :query_title, "Title" %>
+      <%= f.text_field :query_title, value: @the_review.title, required: true %>
+    </div>
+    <div class="clio-review-edit-field">
+      <%= f.label :query_rating, "Rating" %>
+      <%= f.number_field :query_rating, value: @the_review.rating, step: 0.1, min: 0, max: 5, required: true %>
+    </div>
+    <div class="clio-review-edit-field">
+      <%= f.label :query_description, "Description" %>
+      <%= f.text_area :query_description, value: @the_review.description, rows: 5 %>
+    </div>
+    <button type="submit" class="clio-reviews-search-btn">Update review</button>
+  <% end %>
+</div>

@@ -1,0 +1,36 @@
+<% content_for :body_class, "clio-home" %>
+<% content_for :title, "Clio" %>
+
+<div class="clio-page-container">
+  <div class="clio-monuments-grid">
+    <% @monuments.each_with_index do |monument, idx| %>
+      <div class="clio-monument-box">
+        <%= link_to "/monuments/#{monument.id}", class: "clio-monument-link" do %>
+          <div
+            class="clio-monument-bg"
+            style="<%= monument.image.present? ? "background-image: url(#{monument.image.to_json});" : "" %>"
+          ></div>
+          <div class="clio-monument-overlay"></div>
+          <span class="clio-monument-name"><%= monument.name.presence || "Monument ##{monument.id}" %></span>
+          <span class="clio-monument-distance"><%= @distances[idx].present? ? "#{@distances[idx]} mi" : "— mi" %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @total_pages > 1 %>
+    <nav class="clio-nav-row" aria-label="Monuments pagination">
+      <%= link_to "←",
+          root_path(page: @page - 1, city: @city),
+          class: "clio-arrow",
+          aria: { label: "Previous page" },
+          "aria-disabled": (@page <= 1) %>
+      <span class="clio-page-info">Page <%= @page %> of <%= @total_pages %></span>
+      <%= link_to "→",
+          root_path(page: @page + 1, city: @city),
+          class: "clio-arrow",
+          aria: { label: "Next page" },
+          "aria-disabled": (@page >= @total_pages) %>
+    </nav>
+  <% end %>
+</div>

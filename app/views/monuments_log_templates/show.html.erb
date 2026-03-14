@@ -1,0 +1,81 @@
+<h1>
+  Monuments log #<%= @the_monuments_log.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/monuments_logs">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_monuments_log/<%= @the_monuments_log.id %>">
+      Delete monuments log
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Monument
+    </dt>
+    <dd>
+      <%= @the_monuments_log.monument_id %>
+    </dd>
+
+    <dt>
+      Log
+    </dt>
+    <dd>
+      <%= @the_monuments_log.log_id %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_monuments_log.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_monuments_log.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit monuments log
+    </h2>
+  </header>
+
+  <form action="/modify_monuments_log/<%= @the_monuments_log.id %>"  method="post" >
+    <div>
+      <label for="monument_id_box">
+        Monument
+      </label>
+
+      <input type="text" id="monument_id_box" name="query_monument_id" value="<%= @the_monuments_log.monument_id %>">
+    </div>
+
+    <div>
+      <label for="log_id_box">
+        Log
+      </label>
+
+      <input type="text" id="log_id_box" name="query_log_id" value="<%= @the_monuments_log.log_id %>">
+    </div>
+
+    <button type="submit">
+      Update monuments log
+    </button>
+  </form>
+</article>
+
+<hr>

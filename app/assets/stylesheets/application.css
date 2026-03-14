@@ -10,3 +10,8 @@
  */
 
 @import "custom-image.css";
+@import "home.css";
+@import "monument_show.css";
+@import "clio_topbar_and_devise.css";
+@import "clio_reviews.css";
+@import "clio_logs.css";

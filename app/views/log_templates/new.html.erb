@@ -1,0 +1,30 @@
+<% content_for :body_class, "clio-logs" %>
+<div class="clio-logs-page" data-controller="monument-search">
+  <header class="clio-logs-header">
+    <h1>New log</h1>
+  </header>
+
+  <article class="clio-log-box clio-log-form-box">
+    <%= form_with url: "/insert_log", method: :post, local: true, class: "clio-log-form" do %>
+      <div class="clio-log-form-field">
+        <label for="query_name">Name</label>
+        <input type="text" id="query_name" name="query_name" placeholder="Log name" required>
+      </div>
+
+      <div class="clio-log-form-field">
+        <label for="monument_search">Search monuments to add</label>
+        <input type="text" id="monument_search" placeholder="Type to search by name..." autocomplete="off"
+               data-monument-search-target="searchInput"
+               data-action="input->monument-search#search">
+        <ul class="clio-search-results clio-search-results-empty" data-monument-search-target="results"></ul>
+      </div>
+
+      <div class="clio-log-form-field">
+        <label>Monuments in this log</label>
+        <ul class="clio-log-monuments clio-log-edit-monuments clio-selected-monuments clio-selected-empty" data-monument-search-target="selectedList"></ul>
+      </div>
+
+      <button type="submit" class="clio-btn-new-log">Create log</button>
+    <% end %>
+  </article>
+</div>

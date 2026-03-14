@@ -1,0 +1,126 @@
+<h1>
+  Review #<%= @the_review.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/reviews">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_review/<%= @the_review.id %>">
+      Delete review
+    </a>
+  </div>
+  <dl>
+    <dt>
+      Title
+    </dt>
+    <dd>
+      <%= @the_review.title %>
+    </dd>
+
+    <dt>
+      Rating
+    </dt>
+    <dd>
+      <%= @the_review.rating %>
+    </dd>
+
+    <dt>
+      Description
+    </dt>
+    <dd>
+      <%= @the_review.description %>
+    </dd>
+
+    <dt>
+      User
+    </dt>
+    <dd>
+      <%= @the_review.user_id %>
+    </dd>
+
+    <dt>
+      Monument
+    </dt>
+    <dd>
+      <%= @the_review.monument_id %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_review.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_review.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit review
+    </h2>
+  </header>
+
+  <form action="/modify_review/<%= @the_review.id %>"  method="post" >
+    <div>
+      <label for="title_box">
+        Title
+      </label>
+
+      <input type="text" id="title_box" name="query_title" value="<%= @the_review.title %>">
+    </div>
+
+    <div>
+      <label for="rating_box">
+        Rating
+      </label>
+
+      <input type="text" id="rating_box" name="query_rating" value="<%= @the_review.rating %>">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description" value="<%= @the_review.description %>">
+    </div>
+
+    <div>
+      <label for="user_id_box">
+        User
+      </label>
+
+      <input type="text" id="user_id_box" name="query_user_id" value="<%= @the_review.user_id %>">
+    </div>
+
+    <div>
+      <label for="monument_id_box">
+        Monument
+      </label>
+
+      <input type="text" id="monument_id_box" name="query_monument_id" value="<%= @the_review.monument_id %>">
+    </div>
+
+    <button type="submit">
+      Update review
+    </button>
+  </form>
+</article>
+
+<hr>

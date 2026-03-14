@@ -1,0 +1,163 @@
+<h1>
+  List of all monuments
+</h1>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new monument
+    </h2>
+  </header>
+
+  <form action="/insert_monument" method="post">
+    <div>
+      <label for="location_id_box">
+        Location
+      </label>
+
+      <input type="text" id="location_id_box" name="query_location_id">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description">
+    </div>
+
+    <div>
+      <label for="image_box">
+        Image
+      </label>
+
+      <input type="text" id="image_box" name="query_image">
+    </div>
+
+    <div>
+      <label for="name_box">
+        Name
+      </label>
+
+      <input type="text" id="name_box" name="query_name">
+    </div>
+
+    <div>
+      <label for="date_of_significance_box">
+        Date of significance
+      </label>
+
+      <input type="date" id="date_of_significance_box" name="query_date_of_significance">
+    </div>
+
+    <div>
+      <label for="wikipedia_link_box">
+        Wikipedia link
+      </label>
+
+      <input type="text" id="wikipedia_link_box" name="query_wikipedia_link">
+    </div>
+
+    <div>
+      <label for="address_1_box">
+        Address 1
+      </label>
+
+      <input type="text" id="address_1_box" name="query_address_1">
+    </div>
+
+    <div>
+      <label for="address_2_box">
+        Address 2
+      </label>
+
+      <input type="text" id="address_2_box" name="query_address_2">
+    </div>
+
+    <div>
+      <label for="city_box">
+        City
+      </label>
+
+      <input type="text" id="city_box" name="query_city">
+    </div>
+
+    <div>
+      <label for="state_box">
+        State
+      </label>
+
+      <input type="text" id="state_box" name="query_state">
+    </div>
+
+    <div>
+      <label for="country_box">
+        Country
+      </label>
+
+      <input type="text" id="country_box" name="query_country">
+    </div>
+
+    <div>
+      <label for="zip_box">
+        Zip
+      </label>
+
+      <input type="text" id="zip_box" name="query_zip">
+    </div>
+
+    <div>
+      <label for="latitude_box">
+        Latitude
+      </label>
+
+      <input type="text" id="latitude_box" name="query_latitude">
+    </div>
+
+    <div>
+      <label for="longitude_box">
+        Longitude
+      </label>
+
+      <input type="text" id="longitude_box" name="query_longitude">
+    </div>
+
+    <div>
+      <label for="monuments_to_logs_count_box">
+        Monuments to logs count
+      </label>
+
+      <input type="text" id="monuments_to_logs_count_box" name="query_monuments_to_logs_count">
+    </div>
+
+    <div>
+      <label for="reviews_count_box">
+        Reviews count
+      </label>
+
+      <input type="text" id="reviews_count_box" name="query_reviews_count">
+    </div>
+
+    <button type="submit">
+      Create monument
+    </button>
+  </form>
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_monuments.each do |a_monument| %>
+      <li>
+        <a href="/monuments/<%= a_monument.id %>">
+          Monument #<%= a_monument.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>

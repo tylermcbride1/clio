@@ -1,0 +1,51 @@
+<h1>
+  List of all monuments logs
+</h1>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new monuments log
+    </h2>
+  </header>
+
+  <form action="/insert_monuments_log" method="post">
+    <div>
+      <label for="monument_id_box">
+        Monument
+      </label>
+
+      <input type="text" id="monument_id_box" name="query_monument_id">
+    </div>
+
+    <div>
+      <label for="log_id_box">
+        Log
+      </label>
+
+      <input type="text" id="log_id_box" name="query_log_id">
+    </div>
+
+    <button type="submit">
+      Create monuments log
+    </button>
+  </form>
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_monuments_logs.each do |a_monuments_log| %>
+      <li>
+        <a href="/monuments_logs/<%= a_monuments_log.id %>">
+          Monuments log #<%= a_monuments_log.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>

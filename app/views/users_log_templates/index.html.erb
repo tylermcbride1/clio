@@ -1,0 +1,51 @@
+<h1>
+  List of all users logs
+</h1>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new users log
+    </h2>
+  </header>
+
+  <form action="/insert_users_log" method="post">
+    <div>
+      <label for="user_id_box">
+        User
+      </label>
+
+      <input type="text" id="user_id_box" name="query_user_id">
+    </div>
+
+    <div>
+      <label for="log_id_box">
+        Log
+      </label>
+
+      <input type="text" id="log_id_box" name="query_log_id">
+    </div>
+
+    <button type="submit">
+      Create users log
+    </button>
+  </form>
+</article>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_users_logs.each do |a_users_log| %>
+      <li>
+        <a href="/users_logs/<%= a_users_log.id %>">
+          Users log #<%= a_users_log.id %>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>

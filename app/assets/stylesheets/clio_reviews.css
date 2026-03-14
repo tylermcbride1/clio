@@ -1,0 +1,224 @@
+/* User Reviews list page - same max-width as logs/home, gray background, white text */
+body.clio-reviews {
+  background-color: #2d2d2d;
+}
+
+body.clio-reviews .clio-main {
+  background-color: #2d2d2d;
+}
+
+.clio-reviews-page {
+  padding: 12px 30px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.clio-reviews-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.clio-reviews-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.clio-reviews-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.clio-reviews-search-input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  min-width: 200px;
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.clio-reviews-search-input::placeholder {
+  color: #888;
+}
+
+.clio-reviews-search-btn {
+  padding: 0.5rem 1rem;
+  background-color: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.clio-reviews-search-btn:hover {
+  background-color: #3367d6;
+}
+
+.clio-reviews-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clio-review-block {
+  padding: 1.25rem 0;
+  color: #fff;
+}
+
+.clio-review-block-divider {
+  border-top: 1px solid #fff;
+}
+
+.clio-review-block-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.clio-review-block-monument {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.clio-review-block-meta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.clio-review-block-date {
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.clio-review-block-action {
+  font-size: 0.9rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.clio-review-block-action:hover {
+  text-decoration: underline;
+  color: #e0e0e0;
+}
+
+.clio-review-block-title-rating {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.clio-review-block-description {
+  margin: 0;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.clio-reviews-empty {
+  color: #fff;
+  margin-top: 1rem;
+}
+
+.clio-reviews-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #fff;
+}
+
+.clio-reviews-pagination-link {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.clio-reviews-pagination-link:hover {
+  color: #e0e0e0;
+}
+
+.clio-reviews-pagination-disabled {
+  color: #888;
+  cursor: default;
+  pointer-events: none;
+}
+
+.clio-reviews-pagination-info {
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+/* Edit review page */
+.clio-reviews-back-link {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.clio-reviews-back-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.clio-review-edit-monument {
+  margin: 0 0 1rem;
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.clio-review-edit-form {
+  max-width: 480px;
+}
+
+.clio-review-edit-field {
+  margin-bottom: 1rem;
+}
+
+.clio-review-edit-field label {
+  display: block;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.clio-review-edit-form input[type="text"],
+.clio-review-edit-form input[type="number"],
+.clio-review-edit-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.clio-review-edit-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.clio-review-edit-form input:focus,
+.clio-review-edit-form textarea:focus {
+  outline: none;
+  border-color: #4285f4;
+}
+
+.clio-review-edit-form button[type="submit"] {
+  margin-top: 0.25rem;
+}

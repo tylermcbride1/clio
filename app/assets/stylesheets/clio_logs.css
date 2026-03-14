@@ -1,0 +1,337 @@
+/* Logs index and new log page */
+body.clio-logs {
+  background-color: #2d2d2d;
+}
+
+body.clio-logs .clio-main {
+  background-color: #2d2d2d;
+}
+
+.clio-logs-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 30px 24px;
+}
+
+.clio-logs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.clio-logs-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.clio-btn-new-log {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #4285f4;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.clio-btn-new-log:hover {
+  background-color: #6b6b6b;
+  color: #fff;
+}
+
+.clio-logs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.clio-log-box {
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  padding: 1.25rem 1.5rem;
+  background-color: #2d2d2d;
+  border: 1px solid #555;
+  color: #fff;
+}
+
+.clio-log-box-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.clio-log-box-heading .clio-log-box-edit {
+  order: 2;
+}
+
+.clio-log-box-heading .clio-log-box-title {
+  margin: 0;
+}
+
+.clio-log-box-edit {
+  color: #999;
+  text-decoration: none;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.clio-log-box-edit:hover {
+  color: #bbb;
+}
+
+.clio-log-box-trash {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.clio-log-box-trash:hover {
+  opacity: 1;
+}
+
+.clio-log-box-title {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.clio-log-box-title a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.clio-log-box-title a:hover {
+  text-decoration: underline;
+  color: #fff;
+}
+
+.clio-log-monuments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.clio-log-monument {
+  padding: 0.75rem 0;
+  color: #fff;
+}
+
+.clio-log-monument-divider {
+  border-top: 1px solid #555;
+}
+
+.clio-log-monument-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.clio-log-monument-name {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.clio-log-monument-rating {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.clio-log-monument-distance {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+.clio-log-empty {
+  margin: 0;
+  color: #b0b0b0;
+  font-size: 0.95rem;
+}
+
+/* New log form - same box styling */
+.clio-log-form-box {
+  max-width: 480px;
+}
+
+.clio-log-form .clio-log-form-field {
+  margin-bottom: 1rem;
+}
+
+.clio-log-form .clio-log-form-field label {
+  display: block;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.clio-log-form .clio-log-form-field input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.clio-log-form .clio-log-form-field input::placeholder {
+  color: #888;
+}
+
+.clio-log-form .clio-log-form-field input:focus {
+  outline: none;
+  border-color: #4285f4;
+}
+
+.clio-log-form button[type="submit"] {
+  margin-top: 0.25rem;
+}
+
+/* Monument search on new log page */
+.clio-search-results {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+}
+
+.clio-search-results-empty {
+  display: none;
+}
+
+.clio-search-results:not(.clio-search-results-empty) {
+  display: block;
+}
+
+.clio-search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #333;
+  color: #fff;
+}
+
+.clio-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.clio-search-result-name {
+  font-size: 0.95rem;
+}
+
+.clio-search-result-add {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  background-color: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.clio-search-result-add:hover:not(:disabled) {
+  background-color: #3367d6;
+}
+
+.clio-search-result-add:disabled {
+  background-color: #555;
+  cursor: default;
+}
+
+.clio-search-none,
+.clio-search-error {
+  color: #b0b0b0;
+  font-size: 0.9rem;
+}
+
+.clio-selected-monuments {
+  margin-top: 0.5rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 0.5rem 0;
+  background-color: #1a1a1a;
+  min-height: 44px;
+}
+
+.clio-selected-empty:empty::before {
+  content: "None selected";
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.clio-selected-monuments .clio-log-monument {
+  padding: 0.5rem 0.75rem;
+}
+
+.clio-selected-monuments .clio-log-monument-remove {
+  padding: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 1.1rem;
+  background-color: #555;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.clio-selected-monuments .clio-log-monument-remove:hover {
+  background-color: #666;
+}
+
+/* Edit page: monument row with minus button */
+.clio-log-edit-monuments .clio-log-monument-header {
+  display: none;
+}
+
+.clio-log-monument-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.clio-log-edit-monuments .clio-log-monument-name {
+  font-size: 1.1rem;
+  font-weight: normal;
+}
+
+.clio-log-monument-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #fff;
+  background-color: #555;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.clio-log-monument-remove:hover {
+  background-color: #666;
+  color: #fff;
+}

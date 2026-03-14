@@ -1,0 +1,164 @@
+/* Monument show page: image, map placeholder, rating, description, reviews */
+
+.clio-monument-show {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 30px 40px;
+}
+
+@media (min-width: 1200px) {
+  .clio-monument-show {
+    width: 1200px;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+.clio-monument-show .clio-title-wrap {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.clio-monument-show .clio-title-wrap h1 {
+  font-weight: bold;
+  margin: 0;
+}
+
+.clio-monument-show .clio-title-wrap h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.clio-monument-show .clio-title-wrap h1 a:hover {
+  text-decoration: underline;
+}
+
+/* Image and map boxes: 30px side margin when <1200px, fixed 1200px when >=1200px; rounded, shadow, 5:3 aspect */
+.clio-monument-show .clio-media-box {
+  width: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  aspect-ratio: 5 / 3;
+  background-color: #e8e8e8;
+  margin-bottom: 24px;
+  background-size: cover;
+  background-position: center;
+}
+
+.clio-monument-show .clio-media-box.clio-map-placeholder {
+  background-color: #d0d0d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.clio-monument-show .clio-map-box {
+  min-height: 280px;
+  background-color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clio-monument-show .clio-map-box .clio-map-fallback {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Ratings section: h2 "Ratings" + large star display */
+.clio-monument-show .clio-ratings-section {
+  margin: 2rem 0;
+}
+
+.clio-monument-show .clio-ratings-section h2 {
+  margin-bottom: 0.75rem;
+}
+
+.clio-monument-show .clio-rating-display {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: bold;
+}
+
+.clio-monument-show .clio-rating-display .clio-rating-number {
+  font-weight: bold;
+}
+
+.clio-monument-show .clio-rating-display .clio-rating-text {
+  font-weight: bold;
+}
+
+.clio-monument-show .clio-rating-display .clio-stars {
+  margin-left: 0.5rem;
+  color: #d4a017;
+  font-size: 1.5rem;
+}
+
+.clio-monument-show .clio-rating-display .clio-stars-empty {
+  color: #ccc;
+  margin-left: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.clio-monument-show .clio-rating-display .clio-star-partial-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: middle;
+  color: #d4a017;
+}
+
+/* Description (right below image) */
+.clio-monument-show .clio-description {
+  margin: 0 0 2rem;
+  line-height: 1.6;
+}
+
+/* Distance & travel time (below map) */
+.clio-monument-show .clio-distance-time {
+  margin-bottom: 2rem;
+}
+
+.clio-monument-show .clio-distance-time h2 {
+  margin-bottom: 0.5rem;
+}
+
+.clio-monument-show .clio-distance-time-placeholder {
+  margin: 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Featured reviews (h3) */
+.clio-monument-show .clio-featured-reviews h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.clio-monument-show .clio-review-card {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.clio-monument-show .clio-review-card:last-child {
+  border-bottom: none;
+}
+
+.clio-monument-show .clio-review-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.clio-monument-show .clio-review-meta {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.clio-monument-show .clio-all-reviews-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,81 @@
+<h1>
+  Users log #<%= @the_users_log.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/users_logs">
+      Go back
+    </a>
+  </div>
+
+  <div>
+    <a href="/delete_users_log/<%= @the_users_log.id %>">
+      Delete users log
+    </a>
+  </div>
+  <dl>
+    <dt>
+      User
+    </dt>
+    <dd>
+      <%= @the_users_log.user_id %>
+    </dd>
+
+    <dt>
+      Log
+    </dt>
+    <dd>
+      <%= @the_users_log.log_id %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_users_log.created_at) %> ago
+    </dd>
+
+    <dt>
+      Updated at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_users_log.updated_at) %> ago
+    </dd>
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit users log
+    </h2>
+  </header>
+
+  <form action="/modify_users_log/<%= @the_users_log.id %>"  method="post" >
+    <div>
+      <label for="user_id_box">
+        User
+      </label>
+
+      <input type="text" id="user_id_box" name="query_user_id" value="<%= @the_users_log.user_id %>">
+    </div>
+
+    <div>
+      <label for="log_id_box">
+        Log
+      </label>
+
+      <input type="text" id="log_id_box" name="query_log_id" value="<%= @the_users_log.log_id %>">
+    </div>
+
+    <button type="submit">
+      Update users log
+    </button>
+  </form>
+</article>
+
+<hr>

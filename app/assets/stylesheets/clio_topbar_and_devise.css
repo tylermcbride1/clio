@@ -1,0 +1,202 @@
+/* Top bar: all pages */
+.clio-topbar {
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #333;
+  padding: 0 30px;
+}
+
+.clio-topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.clio-topbar-logo {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.clio-topbar-logo:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.clio-topbar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex: 1;
+  margin-left: 2rem;
+}
+
+.clio-topbar-nav form {
+  display: inline-flex;
+  align-items: center;
+}
+
+.clio-topbar-link {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.clio-topbar-link:hover {
+  color: #fff;
+}
+
+.clio-topbar-btn {
+  background: none;
+  border: none;
+  color: #e0e0e0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+  font-family: inherit;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+
+.clio-topbar-btn:hover {
+  color: #fff;
+}
+
+.clio-main {
+  min-height: calc(100vh - 56px);
+}
+
+.clio-flash {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 30px;
+  font-size: 0.95rem;
+}
+
+.clio-flash-notice {
+  color: #2e7d32;
+  background-color: #e8f5e9;
+}
+
+.clio-flash-alert {
+  color: #c62828;
+  background-color: #ffebee;
+}
+
+/* Log in page: dark gray, box, rounded, white text, blue button */
+body.clio-devise-page {
+  background-color: #2d2d2d;
+  min-height: 100vh;
+}
+
+.clio-devise-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 56px);
+  padding: 40px 30px;
+}
+
+.clio-devise-box {
+  width: 100%;
+  max-width: 400px;
+  background-color: rgba(45, 45, 45, 0.95);
+  border: 1px solid #444;
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.clio-devise-title {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+.clio-devise-form label {
+  display: block;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.clio-devise-form input[type="email"],
+.clio-devise-form input[type="password"] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+.clio-devise-form input[type="email"]::placeholder,
+.clio-devise-form input[type="password"]::placeholder {
+  color: #888;
+}
+
+.clio-devise-form input:focus {
+  outline: none;
+  border-color: #4285f4;
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.25);
+}
+
+.clio-devise-field.clio-devise-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.clio-devise-field.clio-devise-remember label {
+  margin-bottom: 0;
+  color: #c0c0c0;
+}
+
+.clio-devise-actions {
+  margin-top: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.clio-devise-submit {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #4285f4;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clio-devise-submit:hover {
+  background-color: #3367d6;
+}
+
+.clio-devise-links {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.clio-devise-link {
+  color: #8ab4f8;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.clio-devise-link:hover {
+  text-decoration: underline;
+}
+
+.clio-devise-links .clio-devise-link + .clio-devise-link {
+  margin-left: 1rem;
+}
